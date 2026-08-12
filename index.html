@@ -1,64 +1,150 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página Rosa - Perfil & Galeria</title>
+  <style>
+    /* Estilização Geral em Tons de Rosa */
+    :root {
+      --rosa-escuro: #d63384;
+      --rosa-medio: #ff66b2;
+      --rosa-claro: #ffe6f2;
+      --rosa-fundo: #fff0f5;
+    }
 
-    <title>Criar Perfil</title>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--rosa-fundo);
+      color: #333;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
 
-    <link rel="stylesheet" href="style.css">
+    .container {
+      background-color: white;
+      border: 2px solid var(--rosa-medio);
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 4px 15px rgba(214, 51, 132, 0.15);
+      text-align: center;
+    }
+
+    h1 {
+      color: var(--rosa-escuro);
+      margin-top: 0;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: var(--rosa-escuro);
+    }
+
+    input[type="text"], input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--rosa-medio);
+      border-radius: 8px;
+      box-sizing: border-box;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--rosa-escuro);
+      box-shadow: 0 0 5px rgba(214, 51, 132, 0.5);
+    }
+
+    button {
+      background-color: var(--rosa-escuro);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      width: 100%;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #b52269;
+    }
+
+    /* Mensagem de Boas-Vindas */
+    #mensagem {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--rosa-escuro);
+    }
+
+    /* Galeria de Imagens */
+    .galeria {
+      margin-top: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .imagem-card {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 3px solid var(--rosa-claro);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .imagem-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  </style>
 </head>
-
 <body>
 
-    <div class="container" id="telaCriar">
-
-        <h1>Criar Perfil</h1>
-
-        <div class="imagem-area" id="dropArea">
-
-            <input
-                type="file"
-                id="imagem"
-                accept="image/*"
-                hidden
-            >
-
-            <img
-                id="preview"
-                class="preview"
-                alt="Preview da imagem"
-            >
-
-            <div id="uploadTexto">
-                <span>📷</span>
-
-                <strong>
-                    Arraste sua foto aqui
-                </strong>
-
-                <small>
-                    ou clique para escolher
-                </small>
-            </div>
-
-        </div>
-
-        <input
-            type="text"
-            id="nome"
-            placeholder="Digite seu nome"
-        >
-
-        <button id="botaoEnviar">
-            Enviar
-        </button>
-
+  <div class="container">
+    <h1>Painel Rosa</h1>
+    
+    
+    <div class="form-group">
+      <label for="usuario">Nome do Usuário:</label>
+      <input type="text" id="nome" placeholder="Digite seu nome aqui...">
     </div>
 
-    <script src="script.js"></script>
+    
+    <div class="form-group">
+      <label for="uploadImg">Adicionar sua própria Imagem Rosa:</label>
+      <input type="file" id="uploadImg" accept="image/*">
+    </div>
 
+    <button onclick="atualizarPerfil()" id="btn">Salvar Perfil</button>
+
+    <div id="mensagem"></div>
+
+    
+    <div class="galeria" id="galeria">
+      
+      <div class="imagem-card">
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=600&auto=format&fit=crop" alt="Estética Rosa">
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
 </body>
-
 </html>
