@@ -1,38 +1,40 @@
-const inputUpload = document.getElementById('meu-upload')
-const nome = document.getElementById("nome")
-const button = document.getElementById("btn")
+const inputUpload = document.getElementById("meu-upload");
 
+var nome = "";
+var url_imagem = "";
 
-
-inputUpload.addEventListener('change', function (event) {
-
-    const arquivo = event.target.files[0]
+inputUpload.addEventListener('change', function(event) {
+    
+    const arquivo = event.target.files[0];
 
     if (arquivo) {
-        url_imagem = arquivo.name
-        console.log(nomeDaImagem)
+        url_imagem = arquivo.name;
+        console.log(url_imagem);
     } else {
+        url_imagem = "";
         console.log("Nenhum arquivo selecionado.");
     }
 });
 
+const inputNome = document.getElementById("nome")
+
+const button = document.getElementById("btn")
 
 button.addEventListener("click", () => {
-console.log(nome.value)
-});
+    nome = inputNome.value
+    console.log(nome)
+})
 
-
-async function crtiarUsuario() {
-    const novoUsuario = { nome: 'afolou', imagem: ''};
-
-    const resposta = await fetch('http://localhost:3000', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'aplication/json'
-        },
-        body: JSON.stringify(novoUsuario)   
-    });
-
-    const resultado = await resposta.json();
-    console.log('Criado com sucesso:', resultado);
+//POSt
+async function criarUsuario() { 
+    
+    const novoUsuario = { "nome": nome, "url": url_imagem}; 
+    
+    const response = await fetch('http://localhost:3000/alunos', { 
+        method: 'POST', 
+        headers: { 
+            'Content-Type': 'aplication/json' 
+        }, 
+        body: JSON.stringify(novoUsuario) 
+    })
 }
